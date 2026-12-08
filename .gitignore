@@ -1,0 +1,19 @@
+# Datos: pesados y regenerables con el pipeline
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+dist/
+
+# Secretos: claves de API, contraseñas
+.env
+
+# Sistema operativo
+Thumbs.db
