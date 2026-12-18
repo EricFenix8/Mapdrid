@@ -2,19 +2,17 @@
 from datetime import datetime, timedelta
 
 import geopandas as gpd
+from mapdrid_pipeline.config import DEPARTURE, WINDOW, MODES, OSM
 import r5py
 from shapely import Point
 
 from mapdrid_pipeline.prepare_gtfs import ROOT
 from mapdrid_pipeline.rebuild_line3 import FULL_GTFS
 
-OSM = ROOT / "data/raw/osm/madrid-latest.osm.pbf"
 OUTPUT = ROOT / "data/processed/isochrone_sol_line3.html"
 
 SOL = Point(-3.7035, 40.4169)  #(longitud, latitud)
-DEPARTURE = datetime(2026, 5, 12, 8, 0)  #martes laborable dentro de la vigencia del GTFS
-WINDOW = timedelta(hours=1)
-MODES = [r5py.TransportMode.TRANSIT, r5py.TransportMode.WALK]
+
 
 # Destinos conocidos, para comprobar si los tiempos son creíbles
 CHECKS = {
