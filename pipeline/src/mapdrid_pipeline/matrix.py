@@ -6,9 +6,8 @@ import geopandas as gpd
 import pandas as pd
 import r5py
 
-from mapdrid_pipeline.first_isochrone import DEPARTURE, MODES, OSM, WINDOW
+from mapdrid_pipeline.config import DEPARTURE, MODES, OSM, WINDOW, ROOT
 from mapdrid_pipeline.grid import GRID
-from mapdrid_pipeline.prepare_gtfs import ROOT
 from mapdrid_pipeline.rebuild_line3 import FULL_GTFS
 
 MATRIX = ROOT / "data/processed/matrix_transit_08.parquet"

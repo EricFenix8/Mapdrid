@@ -3,8 +3,7 @@ import geopandas as gpd
 import h3
 from shapely import Point
 
-from mapdrid_pipeline.first_isochrone import OSM
-from mapdrid_pipeline.prepare_gtfs import ROOT
+from mapdrid_pipeline.config import OSM, ROOT
 
 GRID = ROOT / "data/processed/grid.parquet"
 RESOLUTION = 9  # hexágonos de unos 0,1 km² (200 m de lado)
