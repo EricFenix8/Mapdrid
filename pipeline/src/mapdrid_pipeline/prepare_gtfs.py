@@ -2,7 +2,8 @@
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+from mapdrid_pipeline.config import ROOT
+
 RAW_GTFS = ROOT / "data/raw/gtfs/google_transit_M4.zip"
 CLEAN_GTFS = ROOT / "data/processed/gtfs/metro.zip" 
 

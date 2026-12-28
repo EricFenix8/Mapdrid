@@ -2,11 +2,10 @@
 from datetime import datetime, timedelta
 
 import geopandas as gpd
-from mapdrid_pipeline.config import DEPARTURE, WINDOW, MODES, OSM
+from mapdrid_pipeline.config import DEPARTURE, WINDOW, MODES, OSM, ROOT
 import r5py
 from shapely import Point
 
-from mapdrid_pipeline.prepare_gtfs import ROOT
 from mapdrid_pipeline.rebuild_line3 import FULL_GTFS
 
 OUTPUT = ROOT / "data/processed/isochrone_sol_line3.html"
