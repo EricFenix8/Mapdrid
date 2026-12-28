@@ -10,7 +10,9 @@ class OriginOutsideGridError(Exception):
     """El punto de origen no pertenece a la rejilla de Madrid."""
 
 
-def compute_isochrone(repository: MatrixRepository, lat: float, lon: float, max_minutes: int, resolution: int) -> IsochroneResponse:
+def compute_isochrone(
+    repository: MatrixRepository, lat: float, lon: float, max_minutes: int, resolution: int
+) -> IsochroneResponse:
     origin = h3.latlng_to_cell(lat, lon, resolution)
     rows = repository.reachable_from(origin, max_minutes)
     if not rows:  # todo origen de la rejilla se alcanza a sí mismo en 0 minutos
