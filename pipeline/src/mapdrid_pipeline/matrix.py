@@ -6,9 +6,9 @@ import geopandas as gpd
 import pandas as pd
 import r5py
 
-from mapdrid_pipeline.config import DEPARTURE, MODES, OSM, WINDOW, ROOT
+from mapdrid_pipeline.config import DEPARTURE, MODES, WINDOW, ROOT
 from mapdrid_pipeline.grid import GRID
-from mapdrid_pipeline.rebuild_line3 import FULL_GTFS
+from mapdrid_pipeline.network import load_network
 
 MATRIX = ROOT / "data/processed/matrix_transit_08.parquet"
 MAX_MINUTES = 60
@@ -36,8 +36,7 @@ def compute_batch(network, origins: gpd.GeoDataFrame, destinations: gpd.GeoDataF
 
 if __name__ == "__main__":
     grid = gpd.read_parquet(GRID)
-    network = r5py.TransportNetwork(OSM, [FULL_GTFS])
-
+    network = load_network()
     start = time.perf_counter()
     batches = []
     for first in range(0, len(grid), BATCH_SIZE):

@@ -2,11 +2,11 @@
 from datetime import datetime, timedelta
 
 import geopandas as gpd
-from mapdrid_pipeline.config import DEPARTURE, WINDOW, MODES, OSM, ROOT
+from mapdrid_pipeline.config import DEPARTURE, WINDOW, MODES, ROOT
 import r5py
 from shapely import Point
 
-from mapdrid_pipeline.rebuild_line3 import FULL_GTFS
+from mapdrid_pipeline.network import load_network
 
 OUTPUT = ROOT / "data/processed/isochrone_sol_line3.html"
 
@@ -28,7 +28,7 @@ def to_points(places: dict[str, Point]) -> gpd.GeoDataFrame:
 
 
 if __name__ == "__main__":
-    network = r5py.TransportNetwork(OSM, [FULL_GTFS])
+    network = load_network()
 
     print("Calculando tiempos a destinos conocidos...")
     times = r5py.TravelTimeMatrix(

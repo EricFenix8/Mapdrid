@@ -13,6 +13,7 @@ from mapdrid_pipeline.prepare_gtfs import CLEAN_GTFS, ROOT
 FULL_GTFS = ROOT / "data/processed/gtfs/metro_with_line3.zip"
 
 LINE_3 = "4__3___"
+CALENDAR_END = "20271231"  # mismo final que el GTFS de la EMT
 REFERENCE_LINE = "4__1___"  # línea de la que copiamos las frecuencias
 WEEKDAY = "4_I14"
 
@@ -119,6 +120,9 @@ def add_line_3(tables: dict[str, pd.DataFrame], slope: float, intercept: float) 
         "frequencies.txt": append("frequencies.txt", pd.concat(frequencies)),
     }
 
+#El calendario del metro acaba en mayo de 2026 asi que suponemos que el horario sigue igual hasta end_date
+def extend_calendar(tables: dict[str, pd.DataFrame], end_date: str) -> dict[str, pd.DataFrame]:
+    return tables | {"calendar.txt": tables["calendar.txt"].assign(end_date=end_date)}
 
 def write_tables(tables: dict[str, pd.DataFrame], path) -> None:
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -139,7 +143,7 @@ if __name__ == "__main__":
     slope, intercept = fit(segments)
     print(f"segundos = {slope:.4f} * metros + {intercept:.1f}")
 
-    full = add_line_3(tables, slope, intercept)
+    full = extend_calendar(add_line_3(tables, slope, intercept), CALENDAR_END)
     line_3 = full["stop_times.txt"].query("trip_id == 'estimated_L3_4_I14_0'")
     print("Moncloa - Villaverde Alto:", line_3["arrival_time"].iloc[-1])
     write_tables(full, FULL_GTFS)
